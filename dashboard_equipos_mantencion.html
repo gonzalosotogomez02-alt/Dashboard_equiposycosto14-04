@@ -1,0 +1,227 @@
+
+<style>
+  .db { font-family: var(--font-sans); padding: 1rem 0; }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 10px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+  .metric-label { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px; }
+  .metric-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+  .metric-sub { font-size: 12px; color: var(--color-text-secondary); margin: 2px 0 0; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  .chart-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px; }
+  .chart-card-full { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px; margin-bottom: 1rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 12px; color: var(--color-text-secondary); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+  .table-wrap { overflow-x: auto; }
+  table.eq { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.eq th { text-align: left; font-weight: 500; font-size: 12px; color: var(--color-text-secondary); padding: 6px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  table.eq td { padding: 7px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+  table.eq tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+  .badge-ok { background: #EAF3DE; color: #3B6D11; }
+  .badge-warn { background: #FAEEDA; color: #854F0B; }
+  .badge-alert { background: #FCEBEB; color: #A32D2D; }
+  @media (max-width: 580px) { .chart-row { grid-template-columns: 1fr; } }
+</style>
+
+<div class="db">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Dashboard de equipos, mantenimiento y ahorro en combustible</h2>
+
+  <div style="margin-bottom: 1.5rem;">
+    <p class="section-title">Resumen general</p>
+    <div class="metric-grid">
+      <div class="metric">
+        <p class="metric-label">Total ahorros acum.</p>
+        <p class="metric-value" style="font-size:18px;">$3.493.182</p>
+        <p class="metric-sub">Oct → Abr</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Litros totales acum.</p>
+        <p class="metric-value" style="font-size:18px;">3.466</p>
+        <p class="metric-sub">combustible</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Costo total acum.</p>
+        <p class="metric-value" style="font-size:18px;">$5.715.990</p>
+        <p class="metric-sub">con proveedor ext.</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Costo real acum.</p>
+        <p class="metric-value" style="font-size:18px;">$2.222.808</p>
+        <p class="metric-sub">combustible propio</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Ahorro promedio</p>
+        <p class="metric-value" style="font-size:18px;">61%</p>
+        <p class="metric-sub">vs externo</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card-full">
+    <p class="section-title">Litros y costo por mes</p>
+    <div class="legend">
+      <span><span class="leg-dot" style="background:#378ADD;"></span>Litros</span>
+      <span><span class="leg-dot" style="background:#1D9E75;"></span>Costo ($)</span>
+      <span><span class="leg-dot" style="background:#BA7517;"></span>Ahorro ($)</span>
+    </div>
+    <div style="position:relative;width:100%;height:240px;">
+      <canvas id="chartMensual" role="img" aria-label="Gráfico de litros, costo y ahorro mensual de Oct a Abr">Datos mensuales de combustible.</canvas>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <p class="section-title">Distribución litros por unidad</p>
+      <div class="legend">
+        <span><span class="leg-dot" style="background:#378ADD;"></span>RBDG-31</span>
+        <span><span class="leg-dot" style="background:#D85A30;"></span>PZLH-23</span>
+      </div>
+      <div style="position:relative;width:100%;height:200px;">
+        <canvas id="chartUnidades" role="img" aria-label="Distribución de litros entre camionetas RBDG-31 y PZLH-23">Comparación de litros por unidad.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="section-title">Ahorro acumulado mensual</p>
+      <div class="legend">
+        <span><span class="leg-dot" style="background:#1D9E75;"></span>Ahorro ($)</span>
+      </div>
+      <div style="position:relative;width:100%;height:200px;">
+        <canvas id="chartAhorro" role="img" aria-label="Ahorro acumulado por mes">Ahorro mensual acumulado.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card-full" style="margin-bottom:1rem;">
+    <p class="section-title">Estado de equipos — horómetro vs mantención</p>
+    <div class="table-wrap">
+      <table class="eq">
+        <thead>
+          <tr>
+            <th>Equipo</th>
+            <th>Horómetro / km</th>
+            <th>Próx. mantención</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tablaEquipos"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const meses = ['Oct','Nov','Dic','Ene','Feb','Mar','Abr'];
+const litros = [407.17, 406.66, 646.95, 653.31, 797.58, 885.3, 70];
+const costoExt = [570038, 589650, 957487, 966902, 1196363, 1327950, 108500];
+const costoReal = [332038, 285150, 358087, 435120, 437363, 375450, 0];
+const ahorro = [238000, 304500, 599400, 531782, 759000, 952500, 108500];
+const rbdg = [237.17, 176.655, 241.951, 294, 232.292, 192.3, 0];
+const pzlh = [0, 20, 0, 0, 59.283, 58, 0];
+
+const fmtK = v => '$' + Math.round(v).toLocaleString('es-CL');
+
+new Chart(document.getElementById('chartMensual'), {
+  type: 'bar',
+  data: {
+    labels: meses,
+    datasets: [
+      { label: 'Litros', data: litros, backgroundColor: '#378ADD', yAxisID: 'yL', order: 2 },
+      { label: 'Costo ($)', data: costoExt, type: 'line', borderColor: '#1D9E75', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 3, yAxisID: 'yC', order: 1, borderDash: [] },
+      { label: 'Ahorro ($)', data: ahorro, type: 'line', borderColor: '#BA7517', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 3, yAxisID: 'yC', order: 1, borderDash: [4,3] }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      yL: { type: 'linear', position: 'left', title: { display: true, text: 'Litros', font: { size: 11 } }, ticks: { font: { size: 11 } } },
+      yC: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'k', font: { size: 11 } } },
+      x: { ticks: { autoSkip: false, font: { size: 11 } } }
+    }
+  }
+});
+
+const totalRBDG = rbdg.reduce((a,b)=>a+b,0);
+const totalPZLH = pzlh.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('chartUnidades'), {
+  type: 'doughnut',
+  data: {
+    labels: ['RBDG-31','PZLH-23'],
+    datasets: [{
+      data: [Math.round(totalRBDG), Math.round(totalPZLH)],
+      backgroundColor: ['#378ADD','#D85A30'],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed.toFixed(0) + ' L' } }
+    }
+  }
+});
+
+let acum = 0;
+const acumArr = ahorro.map(v => { acum += v; return acum; });
+new Chart(document.getElementById('chartAhorro'), {
+  type: 'line',
+  data: {
+    labels: meses,
+    datasets: [{
+      label: 'Ahorro acum.',
+      data: acumArr,
+      borderColor: '#1D9E75',
+      backgroundColor: 'rgba(29,158,117,0.08)',
+      fill: true,
+      borderWidth: 2,
+      pointRadius: 3
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { ticks: { callback: v => '$' + (v/1000000).toFixed(1) + 'M', font: { size: 11 } } },
+      x: { ticks: { autoSkip: false, font: { size: 11 } } }
+    }
+  }
+});
+
+const equipos = [
+  { nombre: 'Enrieladora Bi-Vial LG', actual: 95.32, mant: 500, unidad: 'h' },
+  { nombre: 'Manipulador Telescópico', actual: 200.22, mant: 500, unidad: 'h' },
+  { nombre: 'Mecalac', actual: 656.55, mant: 1000, unidad: 'h' },
+  { nombre: 'Mini Cargador', actual: 36.38, mant: 500, unidad: 'h' },
+  { nombre: 'Mini Retro Excavadora', actual: 10.55, mant: 500, unidad: 'h' },
+  { nombre: 'Retro Excavadora', actual: 52, mant: 500, unidad: 'h' },
+  { nombre: 'Camioneta RBDG-31', actual: 53437, mant: 60000, unidad: 'km' },
+  { nombre: 'Camioneta PZLH-23', actual: 29314, mant: 30000, unidad: 'km' }
+];
+
+const tbody = document.getElementById('tablaEquipos');
+equipos.forEach(e => {
+  const pct = e.actual / e.mant * 100;
+  const restante = e.mant - e.actual;
+  let badge, pctBar;
+  if (pct >= 90) { badge = '<span class="badge badge-alert">Urgente</span>'; pctBar = '#E24B4A'; }
+  else if (pct >= 70) { badge = '<span class="badge badge-warn">Próximo</span>'; pctBar = '#EF9F27'; }
+  else { badge = '<span class="badge badge-ok">Normal</span>'; pctBar = '#1D9E75'; }
+
+  const barPct = Math.min(100, Math.round(pct));
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td>${e.nombre}</td>
+    <td>${e.actual.toLocaleString('es-CL')} ${e.unidad}
+      <div style="margin-top:4px;height:4px;background:var(--color-border-tertiary);border-radius:2px;width:100px;">
+        <div style="height:4px;width:${barPct}%;background:${pctBar};border-radius:2px;"></div>
+      </div>
+    </td>
+    <td>${restante.toLocaleString('es-CL')} ${e.unidad} restante</td>
+    <td>${badge}</td>
+  `;
+  tbody.appendChild(tr);
+});
+</script>
